@@ -1,0 +1,29 @@
+﻿
+
+Управляющий / администратор — Громов Андрей Сергеевич (DEMO-EMP-001)
+Логин: sm_demo_admin
+Пароль: -3i08xaY7p-@pw!A
+
+Управляющий / администратор — Мухаметова Алия Фанисовна (DEMO-EMP-010)
+Логин: sm_demo_admin2
+Пароль: cuaK7IpaoY!3A4vD
+
+Кассир — Иванова Анна Павловна (DEMO-EMP-006)
+Логин: sm_demo_cashier1
+Пароль: A!JsrxDba-0v7jJO
+
+Кассир — Каримова Лейсан Рустэмовна (DEMO-EMP-007)
+Логин: sm_demo_cashier2
+Пароль: 7Yagx!HbK570uA9K
+
+Кассир — Хайруллин Тимур Рамилевич (DEMO-EMP-008)
+Логин: sm_demo_cashier3
+Пароль: YaL@NsHAv!7XnkjU
+
+Кладовщик — Сафин Рустам Ринатович (DEMO-EMP-003)
+Логин: sm_demo_warehouse1
+Пароль: 1Aa4pX1Wy7IA!7w0
+
+Кладовщик — Нуриев Ильдар Рашитович (DEMO-EMP-004)
+Логин: sm_demo_warehouse2
+Пароль: u7A!MaF5TOn7Wnwn
