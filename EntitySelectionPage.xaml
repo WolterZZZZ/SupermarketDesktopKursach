@@ -1,0 +1,18 @@
+<Page x:Class="SupermarketDesktop.EntitySelectionPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#F4F6F8" Title="Разделы">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,24,28,30">
+            <TextBlock Text="Разделы системы" FontSize="26" FontWeight="SemiBold" Foreground="#172B4D"/>
+            <TextBlock Text="Для ежедневной работы используйте основные разделы. Технические таблицы и настройки находятся ниже."
+                       Foreground="#667085" TextWrapping="Wrap" Margin="0,5,0,18"/>
+            <TextBlock Text="Рабочие разделы" FontSize="17" FontWeight="SemiBold" Foreground="#172B4D" Margin="0,0,0,8"/>
+            <UniformGrid x:Name="StaffGrid" Columns="3" Margin="-4,0,-4,18"/>
+            <Expander Header="Дополнительные таблицы и настройки (для администратора)" IsExpanded="False"
+                      Background="White" BorderBrush="#E3E8EF" BorderThickness="1" Padding="12">
+                <ItemsControl x:Name="GroupList"/>
+            </Expander>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

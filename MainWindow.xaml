@@ -1,0 +1,39 @@
+<Window x:Class="SupermarketDesktop.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Supermarket | Рабочее место магазина" Width="1400" Height="850" MinWidth="1000" MinHeight="650"
+ WindowStartupLocation="CenterScreen" WindowState="Maximized" Background="#F3F6FA" FontFamily="Segoe UI" FontSize="14">
+ <Grid>
+  <Grid.ColumnDefinitions><ColumnDefinition Width="244"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+  <Border Background="#152C48">
+   <DockPanel Margin="16,24,16,18" LastChildFill="True">
+    <StackPanel DockPanel.Dock="Top" Margin="4,4,0,24">
+     <Border Background="#2D8CDA" Width="42" Height="42" CornerRadius="10" HorizontalAlignment="Left">
+      <TextBlock Text="S" FontSize="27" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+     </Border>
+     <TextBlock Text="SUPERMARKET" FontSize="17" Foreground="White" FontWeight="SemiBold" Margin="0,10,0,0"/>
+     <TextBlock Text="Рабочее место магазина" FontSize="11" Foreground="#A8C2DC" Margin="0,3,0,0"/>
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Bottom" Margin="4,10,0,0">
+     <TextBlock Text="Учётная запись" Foreground="#A8C2DC" FontSize="11" Margin="0,0,0,4"/>
+     <TextBlock x:Name="UserName" Foreground="White" FontSize="14" TextWrapping="Wrap" FontWeight="SemiBold"/>
+     <TextBlock x:Name="RoleName" Foreground="#A8C2DC" Margin="0,4,0,12"/>
+     <Button Content="Сменить пользователя" Style="{StaticResource SidebarButton}" Click="Switch_Click"/><Button Content="Выход" Style="{StaticResource SidebarButton}" Click="Exit_Click"/>
+    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel x:Name="Navigation"/>
+    </ScrollViewer>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Column="1">
+   <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <Border Background="White" BorderBrush="#E1E7EF" BorderThickness="0,0,0,1">
+    <DockPanel Margin="24,0" LastChildFill="True">
+     <TextBlock x:Name="TopDate" DockPanel.Dock="Right" FontSize="13" Foreground="#667085" VerticalAlignment="Center"/>
+     <TextBlock x:Name="SectionTitle" Text="Рабочее место" FontSize="16" FontWeight="SemiBold" Foreground="#172B4D" VerticalAlignment="Center"/>
+    </DockPanel>
+   </Border>
+   <Frame Grid.Row="1" x:Name="MainFrame" NavigationUIVisibility="Hidden" JournalOwnership="OwnsJournal"/>
+  </Grid>
+ </Grid>
+</Window>

@@ -1,0 +1,516 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mapping:Mapping xmlns:mapping="http://schemas.microsoft.com/ado/2009/11/mapping/cs" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:csdl="http://schemas.microsoft.com/ado/2009/11/edm" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx" xmlns:ssdl="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" Space="C-S">
+  <mapping:EntityContainerMapping StorageEntityContainer="SupermarketModelStoreContainer" CdmEntityContainer="SupermarketEntities">
+    <mapping:EntitySetMapping Name="Product_Categories">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Product_Categories)">
+        <mapping:MappingFragment StoreEntitySet="Product_Categories">
+          <mapping:ScalarProperty Name="id_product_category" ColumnName="id_product_category"/>
+          <mapping:ScalarProperty Name="category_name" ColumnName="category_name"/>
+          <mapping:ScalarProperty Name="parent_category_id" ColumnName="parent_category_id"/>
+          <mapping:ScalarProperty Name="is_active" ColumnName="is_active"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Units">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Units)">
+        <mapping:MappingFragment StoreEntitySet="Units">
+          <mapping:ScalarProperty Name="id_unit" ColumnName="id_unit"/>
+          <mapping:ScalarProperty Name="unit_name" ColumnName="unit_name"/>
+          <mapping:ScalarProperty Name="unit_symbol" ColumnName="unit_symbol"/>
+          <mapping:ScalarProperty Name="allows_fractional" ColumnName="allows_fractional"/>
+          <mapping:ScalarProperty Name="decimal_places" ColumnName="decimal_places"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Storage_Conditions">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Storage_Conditions)">
+        <mapping:MappingFragment StoreEntitySet="Storage_Conditions">
+          <mapping:ScalarProperty Name="id_storage_condition" ColumnName="id_storage_condition"/>
+          <mapping:ScalarProperty Name="condition_name" ColumnName="condition_name"/>
+          <mapping:ScalarProperty Name="min_temperature_c" ColumnName="min_temperature_c"/>
+          <mapping:ScalarProperty Name="max_temperature_c" ColumnName="max_temperature_c"/>
+          <mapping:ScalarProperty Name="description" ColumnName="description"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Tax_Rates">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Tax_Rates)">
+        <mapping:MappingFragment StoreEntitySet="Tax_Rates">
+          <mapping:ScalarProperty Name="id_tax_rate" ColumnName="id_tax_rate"/>
+          <mapping:ScalarProperty Name="tax_name" ColumnName="tax_name"/>
+          <mapping:ScalarProperty Name="rate_percent" ColumnName="rate_percent"/>
+          <mapping:ScalarProperty Name="valid_from" ColumnName="valid_from"/>
+          <mapping:ScalarProperty Name="valid_to" ColumnName="valid_to"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Payment_Types">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Payment_Types)">
+        <mapping:MappingFragment StoreEntitySet="Payment_Types">
+          <mapping:ScalarProperty Name="id_payment_type" ColumnName="id_payment_type"/>
+          <mapping:ScalarProperty Name="type_name" ColumnName="type_name"/>
+          <mapping:ScalarProperty Name="is_active" ColumnName="is_active"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Transport_Types">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Transport_Types)">
+        <mapping:MappingFragment StoreEntitySet="Transport_Types">
+          <mapping:ScalarProperty Name="id_transport_type" ColumnName="id_transport_type"/>
+          <mapping:ScalarProperty Name="transport_name" ColumnName="transport_name"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Payment_Terms">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Payment_Terms)">
+        <mapping:MappingFragment StoreEntitySet="Payment_Terms">
+          <mapping:ScalarProperty Name="id_payment_term" ColumnName="id_payment_term"/>
+          <mapping:ScalarProperty Name="term_name" ColumnName="term_name"/>
+          <mapping:ScalarProperty Name="days_to_pay" ColumnName="days_to_pay"/>
+          <mapping:ScalarProperty Name="prepayment_percent" ColumnName="prepayment_percent"/>
+          <mapping:ScalarProperty Name="description" ColumnName="description"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Positions">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Positions)">
+        <mapping:MappingFragment StoreEntitySet="Positions">
+          <mapping:ScalarProperty Name="id_position" ColumnName="id_position"/>
+          <mapping:ScalarProperty Name="position_name" ColumnName="position_name"/>
+          <mapping:ScalarProperty Name="description" ColumnName="description"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Location_Types">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Location_Types)">
+        <mapping:MappingFragment StoreEntitySet="Location_Types">
+          <mapping:ScalarProperty Name="id_location_type" ColumnName="id_location_type"/>
+          <mapping:ScalarProperty Name="type_code" ColumnName="type_code"/>
+          <mapping:ScalarProperty Name="type_name" ColumnName="type_name"/>
+          <mapping:ScalarProperty Name="can_store_stock" ColumnName="can_store_stock"/>
+          <mapping:ScalarProperty Name="can_sell_from" ColumnName="can_sell_from"/>
+          <mapping:ScalarProperty Name="is_quarantine" ColumnName="is_quarantine"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Writeoff_Reasons">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Writeoff_Reasons)">
+        <mapping:MappingFragment StoreEntitySet="Writeoff_Reasons">
+          <mapping:ScalarProperty Name="id_writeoff_reason" ColumnName="id_writeoff_reason"/>
+          <mapping:ScalarProperty Name="reason_name" ColumnName="reason_name"/>
+          <mapping:ScalarProperty Name="is_expiry_reason" ColumnName="is_expiry_reason"/>
+          <mapping:ScalarProperty Name="requires_approval" ColumnName="requires_approval"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Return_Reasons">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Return_Reasons)">
+        <mapping:MappingFragment StoreEntitySet="Return_Reasons">
+          <mapping:ScalarProperty Name="id_return_reason" ColumnName="id_return_reason"/>
+          <mapping:ScalarProperty Name="reason_name" ColumnName="reason_name"/>
+          <mapping:ScalarProperty Name="return_scope" ColumnName="return_scope"/>
+          <mapping:ScalarProperty Name="is_restockable" ColumnName="is_restockable"/>
+          <mapping:ScalarProperty Name="description" ColumnName="description"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Products">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Products)">
+        <mapping:MappingFragment StoreEntitySet="Products">
+          <mapping:ScalarProperty Name="id_product" ColumnName="id_product"/>
+          <mapping:ScalarProperty Name="sku" ColumnName="sku"/>
+          <mapping:ScalarProperty Name="barcode" ColumnName="barcode"/>
+          <mapping:ScalarProperty Name="product_name" ColumnName="product_name"/>
+          <mapping:ScalarProperty Name="id_product_category" ColumnName="id_product_category"/>
+          <mapping:ScalarProperty Name="id_unit" ColumnName="id_unit"/>
+          <mapping:ScalarProperty Name="id_storage_condition" ColumnName="id_storage_condition"/>
+          <mapping:ScalarProperty Name="default_shelf_life_days" ColumnName="default_shelf_life_days"/>
+          <mapping:ScalarProperty Name="requires_expiry_tracking" ColumnName="requires_expiry_tracking"/>
+          <mapping:ScalarProperty Name="is_weighted" ColumnName="is_weighted"/>
+          <mapping:ScalarProperty Name="is_active" ColumnName="is_active"/>
+          <mapping:ScalarProperty Name="description" ColumnName="description"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Suppliers">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Suppliers)">
+        <mapping:MappingFragment StoreEntitySet="Suppliers">
+          <mapping:ScalarProperty Name="id_supplier" ColumnName="id_supplier"/>
+          <mapping:ScalarProperty Name="supplier_name" ColumnName="supplier_name"/>
+          <mapping:ScalarProperty Name="tax_number" ColumnName="tax_number"/>
+          <mapping:ScalarProperty Name="address" ColumnName="address"/>
+          <mapping:ScalarProperty Name="phone" ColumnName="phone"/>
+          <mapping:ScalarProperty Name="email" ColumnName="email"/>
+          <mapping:ScalarProperty Name="id_transport_type" ColumnName="id_transport_type"/>
+          <mapping:ScalarProperty Name="id_payment_term" ColumnName="id_payment_term"/>
+          <mapping:ScalarProperty Name="is_active" ColumnName="is_active"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Employees">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Employees)">
+        <mapping:MappingFragment StoreEntitySet="Employees">
+          <mapping:ScalarProperty Name="id_employee" ColumnName="id_employee"/>
+          <mapping:ScalarProperty Name="personnel_number" ColumnName="personnel_number"/>
+          <mapping:ScalarProperty Name="last_name" ColumnName="last_name"/>
+          <mapping:ScalarProperty Name="first_name" ColumnName="first_name"/>
+          <mapping:ScalarProperty Name="patronymic" ColumnName="patronymic"/>
+          <mapping:ScalarProperty Name="id_position" ColumnName="id_position"/>
+          <mapping:ScalarProperty Name="phone" ColumnName="phone"/>
+          <mapping:ScalarProperty Name="email" ColumnName="email"/>
+          <mapping:ScalarProperty Name="hired_at" ColumnName="hired_at"/>
+          <mapping:ScalarProperty Name="dismissed_at" ColumnName="dismissed_at"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Storage_Locations">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Storage_Locations)">
+        <mapping:MappingFragment StoreEntitySet="Storage_Locations">
+          <mapping:ScalarProperty Name="id_storage_location" ColumnName="id_storage_location"/>
+          <mapping:ScalarProperty Name="location_code" ColumnName="location_code"/>
+          <mapping:ScalarProperty Name="location_name" ColumnName="location_name"/>
+          <mapping:ScalarProperty Name="id_location_type" ColumnName="id_location_type"/>
+          <mapping:ScalarProperty Name="parent_location_id" ColumnName="parent_location_id"/>
+          <mapping:ScalarProperty Name="id_storage_condition" ColumnName="id_storage_condition"/>
+          <mapping:ScalarProperty Name="is_active" ColumnName="is_active"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Clients">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Clients)">
+        <mapping:MappingFragment StoreEntitySet="Clients">
+          <mapping:ScalarProperty Name="id_client" ColumnName="id_client"/>
+          <mapping:ScalarProperty Name="client_name" ColumnName="client_name"/>
+          <mapping:ScalarProperty Name="phone" ColumnName="phone"/>
+          <mapping:ScalarProperty Name="email" ColumnName="email"/>
+          <mapping:ScalarProperty Name="address" ColumnName="address"/>
+          <mapping:ScalarProperty Name="registered_at" ColumnName="registered_at"/>
+          <mapping:ScalarProperty Name="is_active" ColumnName="is_active"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Product_Prices">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Product_Prices)">
+        <mapping:MappingFragment StoreEntitySet="Product_Prices">
+          <mapping:ScalarProperty Name="id_product_price" ColumnName="id_product_price"/>
+          <mapping:ScalarProperty Name="id_product" ColumnName="id_product"/>
+          <mapping:ScalarProperty Name="id_tax_rate" ColumnName="id_tax_rate"/>
+          <mapping:ScalarProperty Name="unit_sale_price" ColumnName="unit_sale_price"/>
+          <mapping:ScalarProperty Name="valid_from" ColumnName="valid_from"/>
+          <mapping:ScalarProperty Name="valid_to" ColumnName="valid_to"/>
+          <mapping:ScalarProperty Name="changed_by_employee_id" ColumnName="changed_by_employee_id"/>
+          <mapping:ScalarProperty Name="comment" ColumnName="comment"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Supplier_Products">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Supplier_Products)">
+        <mapping:MappingFragment StoreEntitySet="Supplier_Products">
+          <mapping:ScalarProperty Name="id_supplier_product" ColumnName="id_supplier_product"/>
+          <mapping:ScalarProperty Name="id_supplier" ColumnName="id_supplier"/>
+          <mapping:ScalarProperty Name="id_product" ColumnName="id_product"/>
+          <mapping:ScalarProperty Name="supplier_article" ColumnName="supplier_article"/>
+          <mapping:ScalarProperty Name="minimum_order_quantity" ColumnName="minimum_order_quantity"/>
+          <mapping:ScalarProperty Name="delivery_days" ColumnName="delivery_days"/>
+          <mapping:ScalarProperty Name="is_preferred" ColumnName="is_preferred"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Product_Location_Min_Stock">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Product_Location_Min_Stock)">
+        <mapping:MappingFragment StoreEntitySet="Product_Location_Min_Stock">
+          <mapping:ScalarProperty Name="id_product_location_min_stock" ColumnName="id_product_location_min_stock"/>
+          <mapping:ScalarProperty Name="id_product" ColumnName="id_product"/>
+          <mapping:ScalarProperty Name="id_storage_location" ColumnName="id_storage_location"/>
+          <mapping:ScalarProperty Name="minimum_quantity" ColumnName="minimum_quantity"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Cash_Registers">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Cash_Registers)">
+        <mapping:MappingFragment StoreEntitySet="Cash_Registers">
+          <mapping:ScalarProperty Name="id_cash_register" ColumnName="id_cash_register"/>
+          <mapping:ScalarProperty Name="register_code" ColumnName="register_code"/>
+          <mapping:ScalarProperty Name="id_storage_location" ColumnName="id_storage_location"/>
+          <mapping:ScalarProperty Name="serial_number" ColumnName="serial_number"/>
+          <mapping:ScalarProperty Name="is_active" ColumnName="is_active"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Cash_Shifts">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Cash_Shifts)">
+        <mapping:MappingFragment StoreEntitySet="Cash_Shifts">
+          <mapping:ScalarProperty Name="id_cash_shift" ColumnName="id_cash_shift"/>
+          <mapping:ScalarProperty Name="id_cash_register" ColumnName="id_cash_register"/>
+          <mapping:ScalarProperty Name="id_cashier_employee" ColumnName="id_cashier_employee"/>
+          <mapping:ScalarProperty Name="opened_at" ColumnName="opened_at"/>
+          <mapping:ScalarProperty Name="closed_at" ColumnName="closed_at"/>
+          <mapping:ScalarProperty Name="opening_cash" ColumnName="opening_cash"/>
+          <mapping:ScalarProperty Name="closing_cash" ColumnName="closing_cash"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Purchase_Orders">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Purchase_Orders)">
+        <mapping:MappingFragment StoreEntitySet="Purchase_Orders">
+          <mapping:ScalarProperty Name="id_purchase_order" ColumnName="id_purchase_order"/>
+          <mapping:ScalarProperty Name="order_number" ColumnName="order_number"/>
+          <mapping:ScalarProperty Name="id_supplier" ColumnName="id_supplier"/>
+          <mapping:ScalarProperty Name="ordered_at" ColumnName="ordered_at"/>
+          <mapping:ScalarProperty Name="expected_delivery_at" ColumnName="expected_delivery_at"/>
+          <mapping:ScalarProperty Name="status" ColumnName="status"/>
+          <mapping:ScalarProperty Name="created_by_employee_id" ColumnName="created_by_employee_id"/>
+          <mapping:ScalarProperty Name="approved_by_employee_id" ColumnName="approved_by_employee_id"/>
+          <mapping:ScalarProperty Name="notes" ColumnName="notes"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Purchase_Order_Items">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Purchase_Order_Items)">
+        <mapping:MappingFragment StoreEntitySet="Purchase_Order_Items">
+          <mapping:ScalarProperty Name="id_purchase_order_item" ColumnName="id_purchase_order_item"/>
+          <mapping:ScalarProperty Name="id_purchase_order" ColumnName="id_purchase_order"/>
+          <mapping:ScalarProperty Name="id_product" ColumnName="id_product"/>
+          <mapping:ScalarProperty Name="line_number" ColumnName="line_number"/>
+          <mapping:ScalarProperty Name="quantity_ordered" ColumnName="quantity_ordered"/>
+          <mapping:ScalarProperty Name="agreed_purchase_price" ColumnName="agreed_purchase_price"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Product_Batches">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Product_Batches)">
+        <mapping:MappingFragment StoreEntitySet="Product_Batches">
+          <mapping:ScalarProperty Name="id_product_batch" ColumnName="id_product_batch"/>
+          <mapping:ScalarProperty Name="id_product" ColumnName="id_product"/>
+          <mapping:ScalarProperty Name="batch_code" ColumnName="batch_code"/>
+          <mapping:ScalarProperty Name="manufacturer_batch_number" ColumnName="manufacturer_batch_number"/>
+          <mapping:ScalarProperty Name="manufacture_date" ColumnName="manufacture_date"/>
+          <mapping:ScalarProperty Name="expiry_date" ColumnName="expiry_date"/>
+          <mapping:ScalarProperty Name="created_at" ColumnName="created_at"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Goods_Receipts">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Goods_Receipts)">
+        <mapping:MappingFragment StoreEntitySet="Goods_Receipts">
+          <mapping:ScalarProperty Name="id_goods_receipt" ColumnName="id_goods_receipt"/>
+          <mapping:ScalarProperty Name="receipt_number" ColumnName="receipt_number"/>
+          <mapping:ScalarProperty Name="id_purchase_order" ColumnName="id_purchase_order"/>
+          <mapping:ScalarProperty Name="supplier_document_number" ColumnName="supplier_document_number"/>
+          <mapping:ScalarProperty Name="received_at" ColumnName="received_at"/>
+          <mapping:ScalarProperty Name="status" ColumnName="status"/>
+          <mapping:ScalarProperty Name="created_by_employee_id" ColumnName="created_by_employee_id"/>
+          <mapping:ScalarProperty Name="accepted_by_employee_id" ColumnName="accepted_by_employee_id"/>
+          <mapping:ScalarProperty Name="notes" ColumnName="notes"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Goods_Receipt_Items">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Goods_Receipt_Items)">
+        <mapping:MappingFragment StoreEntitySet="Goods_Receipt_Items">
+          <mapping:ScalarProperty Name="id_goods_receipt_item" ColumnName="id_goods_receipt_item"/>
+          <mapping:ScalarProperty Name="id_goods_receipt" ColumnName="id_goods_receipt"/>
+          <mapping:ScalarProperty Name="id_purchase_order_item" ColumnName="id_purchase_order_item"/>
+          <mapping:ScalarProperty Name="id_product_batch" ColumnName="id_product_batch"/>
+          <mapping:ScalarProperty Name="id_storage_location" ColumnName="id_storage_location"/>
+          <mapping:ScalarProperty Name="line_number" ColumnName="line_number"/>
+          <mapping:ScalarProperty Name="quantity_received" ColumnName="quantity_received"/>
+          <mapping:ScalarProperty Name="purchase_unit_price" ColumnName="purchase_unit_price"/>
+          <mapping:ScalarProperty Name="id_tax_rate" ColumnName="id_tax_rate"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Sales">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Sales)">
+        <mapping:MappingFragment StoreEntitySet="Sales">
+          <mapping:ScalarProperty Name="id_sale" ColumnName="id_sale"/>
+          <mapping:ScalarProperty Name="sale_number" ColumnName="sale_number"/>
+          <mapping:ScalarProperty Name="sold_at" ColumnName="sold_at"/>
+          <mapping:ScalarProperty Name="id_cash_shift" ColumnName="id_cash_shift"/>
+          <mapping:ScalarProperty Name="id_client" ColumnName="id_client"/>
+          <mapping:ScalarProperty Name="status" ColumnName="status"/>
+          <mapping:ScalarProperty Name="notes" ColumnName="notes"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Sales_Items">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Sales_Items)">
+        <mapping:MappingFragment StoreEntitySet="Sales_Items">
+          <mapping:ScalarProperty Name="id_sale_item" ColumnName="id_sale_item"/>
+          <mapping:ScalarProperty Name="id_sale" ColumnName="id_sale"/>
+          <mapping:ScalarProperty Name="id_goods_receipt_item" ColumnName="id_goods_receipt_item"/>
+          <mapping:ScalarProperty Name="id_storage_location" ColumnName="id_storage_location"/>
+          <mapping:ScalarProperty Name="id_product_price" ColumnName="id_product_price"/>
+          <mapping:ScalarProperty Name="quantity" ColumnName="quantity"/>
+          <mapping:ScalarProperty Name="discount_percent" ColumnName="discount_percent"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Sale_Payments">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Sale_Payments)">
+        <mapping:MappingFragment StoreEntitySet="Sale_Payments">
+          <mapping:ScalarProperty Name="id_sale_payment" ColumnName="id_sale_payment"/>
+          <mapping:ScalarProperty Name="id_sale" ColumnName="id_sale"/>
+          <mapping:ScalarProperty Name="id_payment_type" ColumnName="id_payment_type"/>
+          <mapping:ScalarProperty Name="amount" ColumnName="amount"/>
+          <mapping:ScalarProperty Name="paid_at" ColumnName="paid_at"/>
+          <mapping:ScalarProperty Name="transaction_reference" ColumnName="transaction_reference"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Inventory_Transfers">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Inventory_Transfers)">
+        <mapping:MappingFragment StoreEntitySet="Inventory_Transfers">
+          <mapping:ScalarProperty Name="id_inventory_transfer" ColumnName="id_inventory_transfer"/>
+          <mapping:ScalarProperty Name="transfer_number" ColumnName="transfer_number"/>
+          <mapping:ScalarProperty Name="id_transit_location" ColumnName="id_transit_location"/>
+          <mapping:ScalarProperty Name="transferred_at" ColumnName="transferred_at"/>
+          <mapping:ScalarProperty Name="status" ColumnName="status"/>
+          <mapping:ScalarProperty Name="created_by_employee_id" ColumnName="created_by_employee_id"/>
+          <mapping:ScalarProperty Name="sent_by_employee_id" ColumnName="sent_by_employee_id"/>
+          <mapping:ScalarProperty Name="accepted_by_employee_id" ColumnName="accepted_by_employee_id"/>
+          <mapping:ScalarProperty Name="notes" ColumnName="notes"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Inventory_Transfer_Items">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Inventory_Transfer_Items)">
+        <mapping:MappingFragment StoreEntitySet="Inventory_Transfer_Items">
+          <mapping:ScalarProperty Name="id_transfer_item" ColumnName="id_transfer_item"/>
+          <mapping:ScalarProperty Name="id_inventory_transfer" ColumnName="id_inventory_transfer"/>
+          <mapping:ScalarProperty Name="id_goods_receipt_item" ColumnName="id_goods_receipt_item"/>
+          <mapping:ScalarProperty Name="from_storage_location_id" ColumnName="from_storage_location_id"/>
+          <mapping:ScalarProperty Name="to_storage_location_id" ColumnName="to_storage_location_id"/>
+          <mapping:ScalarProperty Name="quantity" ColumnName="quantity"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Inventory_Writeoffs">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Inventory_Writeoffs)">
+        <mapping:MappingFragment StoreEntitySet="Inventory_Writeoffs">
+          <mapping:ScalarProperty Name="id_writeoff" ColumnName="id_writeoff"/>
+          <mapping:ScalarProperty Name="writeoff_number" ColumnName="writeoff_number"/>
+          <mapping:ScalarProperty Name="written_off_at" ColumnName="written_off_at"/>
+          <mapping:ScalarProperty Name="id_writeoff_reason" ColumnName="id_writeoff_reason"/>
+          <mapping:ScalarProperty Name="status" ColumnName="status"/>
+          <mapping:ScalarProperty Name="is_automatic" ColumnName="is_automatic"/>
+          <mapping:ScalarProperty Name="created_by_employee_id" ColumnName="created_by_employee_id"/>
+          <mapping:ScalarProperty Name="approved_by_employee_id" ColumnName="approved_by_employee_id"/>
+          <mapping:ScalarProperty Name="notes" ColumnName="notes"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Inventory_Writeoff_Items">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Inventory_Writeoff_Items)">
+        <mapping:MappingFragment StoreEntitySet="Inventory_Writeoff_Items">
+          <mapping:ScalarProperty Name="id_writeoff_item" ColumnName="id_writeoff_item"/>
+          <mapping:ScalarProperty Name="id_writeoff" ColumnName="id_writeoff"/>
+          <mapping:ScalarProperty Name="id_goods_receipt_item" ColumnName="id_goods_receipt_item"/>
+          <mapping:ScalarProperty Name="id_storage_location" ColumnName="id_storage_location"/>
+          <mapping:ScalarProperty Name="quantity" ColumnName="quantity"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Stocktakes">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Stocktakes)">
+        <mapping:MappingFragment StoreEntitySet="Stocktakes">
+          <mapping:ScalarProperty Name="id_stocktake" ColumnName="id_stocktake"/>
+          <mapping:ScalarProperty Name="stocktake_number" ColumnName="stocktake_number"/>
+          <mapping:ScalarProperty Name="id_storage_location" ColumnName="id_storage_location"/>
+          <mapping:ScalarProperty Name="started_at" ColumnName="started_at"/>
+          <mapping:ScalarProperty Name="completed_at" ColumnName="completed_at"/>
+          <mapping:ScalarProperty Name="status" ColumnName="status"/>
+          <mapping:ScalarProperty Name="created_by_employee_id" ColumnName="created_by_employee_id"/>
+          <mapping:ScalarProperty Name="counted_by_employee_id" ColumnName="counted_by_employee_id"/>
+          <mapping:ScalarProperty Name="approved_by_employee_id" ColumnName="approved_by_employee_id"/>
+          <mapping:ScalarProperty Name="notes" ColumnName="notes"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Stocktake_Items">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Stocktake_Items)">
+        <mapping:MappingFragment StoreEntitySet="Stocktake_Items">
+          <mapping:ScalarProperty Name="id_stocktake_item" ColumnName="id_stocktake_item"/>
+          <mapping:ScalarProperty Name="id_stocktake" ColumnName="id_stocktake"/>
+          <mapping:ScalarProperty Name="id_goods_receipt_item" ColumnName="id_goods_receipt_item"/>
+          <mapping:ScalarProperty Name="system_quantity" ColumnName="system_quantity"/>
+          <mapping:ScalarProperty Name="counted_quantity" ColumnName="counted_quantity"/>
+          <mapping:ScalarProperty Name="counted_at" ColumnName="counted_at"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Sales_Returns">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Sales_Returns)">
+        <mapping:MappingFragment StoreEntitySet="Sales_Returns">
+          <mapping:ScalarProperty Name="id_sales_return" ColumnName="id_sales_return"/>
+          <mapping:ScalarProperty Name="return_number" ColumnName="return_number"/>
+          <mapping:ScalarProperty Name="id_sale" ColumnName="id_sale"/>
+          <mapping:ScalarProperty Name="returned_at" ColumnName="returned_at"/>
+          <mapping:ScalarProperty Name="id_return_reason" ColumnName="id_return_reason"/>
+          <mapping:ScalarProperty Name="status" ColumnName="status"/>
+          <mapping:ScalarProperty Name="received_by_employee_id" ColumnName="received_by_employee_id"/>
+          <mapping:ScalarProperty Name="approved_by_employee_id" ColumnName="approved_by_employee_id"/>
+          <mapping:ScalarProperty Name="notes" ColumnName="notes"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Sales_Return_Items">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Sales_Return_Items)">
+        <mapping:MappingFragment StoreEntitySet="Sales_Return_Items">
+          <mapping:ScalarProperty Name="id_sales_return_item" ColumnName="id_sales_return_item"/>
+          <mapping:ScalarProperty Name="id_sales_return" ColumnName="id_sales_return"/>
+          <mapping:ScalarProperty Name="id_sale_item" ColumnName="id_sale_item"/>
+          <mapping:ScalarProperty Name="id_destination_storage_location" ColumnName="id_destination_storage_location"/>
+          <mapping:ScalarProperty Name="quantity" ColumnName="quantity"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Supplier_Returns">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Supplier_Returns)">
+        <mapping:MappingFragment StoreEntitySet="Supplier_Returns">
+          <mapping:ScalarProperty Name="id_supplier_return" ColumnName="id_supplier_return"/>
+          <mapping:ScalarProperty Name="return_number" ColumnName="return_number"/>
+          <mapping:ScalarProperty Name="id_goods_receipt" ColumnName="id_goods_receipt"/>
+          <mapping:ScalarProperty Name="returned_at" ColumnName="returned_at"/>
+          <mapping:ScalarProperty Name="id_return_reason" ColumnName="id_return_reason"/>
+          <mapping:ScalarProperty Name="status" ColumnName="status"/>
+          <mapping:ScalarProperty Name="created_by_employee_id" ColumnName="created_by_employee_id"/>
+          <mapping:ScalarProperty Name="approved_by_employee_id" ColumnName="approved_by_employee_id"/>
+          <mapping:ScalarProperty Name="notes" ColumnName="notes"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Supplier_Return_Items">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Supplier_Return_Items)">
+        <mapping:MappingFragment StoreEntitySet="Supplier_Return_Items">
+          <mapping:ScalarProperty Name="id_supplier_return_item" ColumnName="id_supplier_return_item"/>
+          <mapping:ScalarProperty Name="id_supplier_return" ColumnName="id_supplier_return"/>
+          <mapping:ScalarProperty Name="id_goods_receipt_item" ColumnName="id_goods_receipt_item"/>
+          <mapping:ScalarProperty Name="id_storage_location" ColumnName="id_storage_location"/>
+          <mapping:ScalarProperty Name="quantity" ColumnName="quantity"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+    <mapping:EntitySetMapping Name="Stock_Movements">
+      <mapping:EntityTypeMapping TypeName="IsTypeOf(SupermarketModel.Stock_Movements)">
+        <mapping:MappingFragment StoreEntitySet="Stock_Movements">
+          <mapping:ScalarProperty Name="id_stock_movement" ColumnName="id_stock_movement"/>
+          <mapping:ScalarProperty Name="id_lot_receipt_item" ColumnName="id_lot_receipt_item"/>
+          <mapping:ScalarProperty Name="id_storage_location" ColumnName="id_storage_location"/>
+          <mapping:ScalarProperty Name="movement_type" ColumnName="movement_type"/>
+          <mapping:ScalarProperty Name="quantity_delta" ColumnName="quantity_delta"/>
+          <mapping:ScalarProperty Name="movement_at" ColumnName="movement_at"/>
+          <mapping:ScalarProperty Name="id_receipt_item_source" ColumnName="id_receipt_item_source"/>
+          <mapping:ScalarProperty Name="id_sales_item_source" ColumnName="id_sales_item_source"/>
+          <mapping:ScalarProperty Name="id_transfer_item_source" ColumnName="id_transfer_item_source"/>
+          <mapping:ScalarProperty Name="id_writeoff_item_source" ColumnName="id_writeoff_item_source"/>
+          <mapping:ScalarProperty Name="id_stocktake_item_source" ColumnName="id_stocktake_item_source"/>
+          <mapping:ScalarProperty Name="id_sales_return_item_source" ColumnName="id_sales_return_item_source"/>
+          <mapping:ScalarProperty Name="id_supplier_return_item_source" ColumnName="id_supplier_return_item_source"/>
+          <mapping:ScalarProperty Name="created_by_employee_id" ColumnName="created_by_employee_id"/>
+          <mapping:ScalarProperty Name="notes" ColumnName="notes"/>
+        </mapping:MappingFragment>
+      </mapping:EntityTypeMapping>
+    </mapping:EntitySetMapping>
+  </mapping:EntityContainerMapping>
+</mapping:Mapping>

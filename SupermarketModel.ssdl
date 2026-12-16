@@ -1,0 +1,1892 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ssdl:Schema xmlns:ssdl="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:csdl="http://schemas.microsoft.com/ado/2009/11/edm" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx" xmlns:mapping="http://schemas.microsoft.com/ado/2009/11/mapping/cs" Namespace="SupermarketModel.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2012">
+  <ssdl:EntityContainer Name="SupermarketModelStoreContainer">
+    <ssdl:EntitySet Name="Product_Categories" EntityType="SupermarketModel.Store.Product_Categories" Schema="dbo" Table="Product_Categories"/>
+    <ssdl:EntitySet Name="Units" EntityType="SupermarketModel.Store.Units" Schema="dbo" Table="Units"/>
+    <ssdl:EntitySet Name="Storage_Conditions" EntityType="SupermarketModel.Store.Storage_Conditions" Schema="dbo" Table="Storage_Conditions"/>
+    <ssdl:EntitySet Name="Tax_Rates" EntityType="SupermarketModel.Store.Tax_Rates" Schema="dbo" Table="Tax_Rates"/>
+    <ssdl:EntitySet Name="Payment_Types" EntityType="SupermarketModel.Store.Payment_Types" Schema="dbo" Table="Payment_Types"/>
+    <ssdl:EntitySet Name="Transport_Types" EntityType="SupermarketModel.Store.Transport_Types" Schema="dbo" Table="Transport_Types"/>
+    <ssdl:EntitySet Name="Payment_Terms" EntityType="SupermarketModel.Store.Payment_Terms" Schema="dbo" Table="Payment_Terms"/>
+    <ssdl:EntitySet Name="Positions" EntityType="SupermarketModel.Store.Positions" Schema="dbo" Table="Positions"/>
+    <ssdl:EntitySet Name="Location_Types" EntityType="SupermarketModel.Store.Location_Types" Schema="dbo" Table="Location_Types"/>
+    <ssdl:EntitySet Name="Writeoff_Reasons" EntityType="SupermarketModel.Store.Writeoff_Reasons" Schema="dbo" Table="Writeoff_Reasons"/>
+    <ssdl:EntitySet Name="Return_Reasons" EntityType="SupermarketModel.Store.Return_Reasons" Schema="dbo" Table="Return_Reasons"/>
+    <ssdl:EntitySet Name="Products" EntityType="SupermarketModel.Store.Products" Schema="dbo" Table="Products"/>
+    <ssdl:EntitySet Name="Suppliers" EntityType="SupermarketModel.Store.Suppliers" Schema="dbo" Table="Suppliers"/>
+    <ssdl:EntitySet Name="Employees" EntityType="SupermarketModel.Store.Employees" Schema="dbo" Table="Employees"/>
+    <ssdl:EntitySet Name="Storage_Locations" EntityType="SupermarketModel.Store.Storage_Locations" Schema="dbo" Table="Storage_Locations"/>
+    <ssdl:EntitySet Name="Clients" EntityType="SupermarketModel.Store.Clients" Schema="dbo" Table="Clients"/>
+    <ssdl:EntitySet Name="Product_Prices" EntityType="SupermarketModel.Store.Product_Prices" Schema="dbo" Table="Product_Prices"/>
+    <ssdl:EntitySet Name="Supplier_Products" EntityType="SupermarketModel.Store.Supplier_Products" Schema="dbo" Table="Supplier_Products"/>
+    <ssdl:EntitySet Name="Product_Location_Min_Stock" EntityType="SupermarketModel.Store.Product_Location_Min_Stock" Schema="dbo" Table="Product_Location_Min_Stock"/>
+    <ssdl:EntitySet Name="Cash_Registers" EntityType="SupermarketModel.Store.Cash_Registers" Schema="dbo" Table="Cash_Registers"/>
+    <ssdl:EntitySet Name="Cash_Shifts" EntityType="SupermarketModel.Store.Cash_Shifts" Schema="dbo" Table="Cash_Shifts"/>
+    <ssdl:EntitySet Name="Purchase_Orders" EntityType="SupermarketModel.Store.Purchase_Orders" Schema="dbo" Table="Purchase_Orders"/>
+    <ssdl:EntitySet Name="Purchase_Order_Items" EntityType="SupermarketModel.Store.Purchase_Order_Items" Schema="dbo" Table="Purchase_Order_Items"/>
+    <ssdl:EntitySet Name="Product_Batches" EntityType="SupermarketModel.Store.Product_Batches" Schema="dbo" Table="Product_Batches"/>
+    <ssdl:EntitySet Name="Goods_Receipts" EntityType="SupermarketModel.Store.Goods_Receipts" Schema="dbo" Table="Goods_Receipts"/>
+    <ssdl:EntitySet Name="Goods_Receipt_Items" EntityType="SupermarketModel.Store.Goods_Receipt_Items" Schema="dbo" Table="Goods_Receipt_Items"/>
+    <ssdl:EntitySet Name="Sales" EntityType="SupermarketModel.Store.Sales" Schema="dbo" Table="Sales"/>
+    <ssdl:EntitySet Name="Sales_Items" EntityType="SupermarketModel.Store.Sales_Items" Schema="dbo" Table="Sales_Items"/>
+    <ssdl:EntitySet Name="Sale_Payments" EntityType="SupermarketModel.Store.Sale_Payments" Schema="dbo" Table="Sale_Payments"/>
+    <ssdl:EntitySet Name="Inventory_Transfers" EntityType="SupermarketModel.Store.Inventory_Transfers" Schema="dbo" Table="Inventory_Transfers"/>
+    <ssdl:EntitySet Name="Inventory_Transfer_Items" EntityType="SupermarketModel.Store.Inventory_Transfer_Items" Schema="dbo" Table="Inventory_Transfer_Items"/>
+    <ssdl:EntitySet Name="Inventory_Writeoffs" EntityType="SupermarketModel.Store.Inventory_Writeoffs" Schema="dbo" Table="Inventory_Writeoffs"/>
+    <ssdl:EntitySet Name="Inventory_Writeoff_Items" EntityType="SupermarketModel.Store.Inventory_Writeoff_Items" Schema="dbo" Table="Inventory_Writeoff_Items"/>
+    <ssdl:EntitySet Name="Stocktakes" EntityType="SupermarketModel.Store.Stocktakes" Schema="dbo" Table="Stocktakes"/>
+    <ssdl:EntitySet Name="Stocktake_Items" EntityType="SupermarketModel.Store.Stocktake_Items" Schema="dbo" Table="Stocktake_Items"/>
+    <ssdl:EntitySet Name="Sales_Returns" EntityType="SupermarketModel.Store.Sales_Returns" Schema="dbo" Table="Sales_Returns"/>
+    <ssdl:EntitySet Name="Sales_Return_Items" EntityType="SupermarketModel.Store.Sales_Return_Items" Schema="dbo" Table="Sales_Return_Items"/>
+    <ssdl:EntitySet Name="Supplier_Returns" EntityType="SupermarketModel.Store.Supplier_Returns" Schema="dbo" Table="Supplier_Returns"/>
+    <ssdl:EntitySet Name="Supplier_Return_Items" EntityType="SupermarketModel.Store.Supplier_Return_Items" Schema="dbo" Table="Supplier_Return_Items"/>
+    <ssdl:EntitySet Name="Stock_Movements" EntityType="SupermarketModel.Store.Stock_Movements" Schema="dbo" Table="Stock_Movements"/>
+    <ssdl:AssociationSet Name="FK_Product_Categories_Parent" Association="SupermarketModel.Store.FK_Product_Categories_Parent">
+      <ssdl:End Role="Principal" EntitySet="Product_Categories"/>
+      <ssdl:End Role="Dependent" EntitySet="Product_Categories"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Products_Category" Association="SupermarketModel.Store.FK_Products_Category">
+      <ssdl:End Role="Principal" EntitySet="Product_Categories"/>
+      <ssdl:End Role="Dependent" EntitySet="Products"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Products_Unit" Association="SupermarketModel.Store.FK_Products_Unit">
+      <ssdl:End Role="Principal" EntitySet="Units"/>
+      <ssdl:End Role="Dependent" EntitySet="Products"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Products_StorageCondition" Association="SupermarketModel.Store.FK_Products_StorageCondition">
+      <ssdl:End Role="Principal" EntitySet="Storage_Conditions"/>
+      <ssdl:End Role="Dependent" EntitySet="Products"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Suppliers_Transport" Association="SupermarketModel.Store.FK_Suppliers_Transport">
+      <ssdl:End Role="Principal" EntitySet="Transport_Types"/>
+      <ssdl:End Role="Dependent" EntitySet="Suppliers"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Suppliers_PaymentTerms" Association="SupermarketModel.Store.FK_Suppliers_PaymentTerms">
+      <ssdl:End Role="Principal" EntitySet="Payment_Terms"/>
+      <ssdl:End Role="Dependent" EntitySet="Suppliers"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Employees_Position" Association="SupermarketModel.Store.FK_Employees_Position">
+      <ssdl:End Role="Principal" EntitySet="Positions"/>
+      <ssdl:End Role="Dependent" EntitySet="Employees"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Storage_Locations_Type" Association="SupermarketModel.Store.FK_Storage_Locations_Type">
+      <ssdl:End Role="Principal" EntitySet="Location_Types"/>
+      <ssdl:End Role="Dependent" EntitySet="Storage_Locations"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Storage_Locations_Parent" Association="SupermarketModel.Store.FK_Storage_Locations_Parent">
+      <ssdl:End Role="Principal" EntitySet="Storage_Locations"/>
+      <ssdl:End Role="Dependent" EntitySet="Storage_Locations"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Storage_Locations_Condition" Association="SupermarketModel.Store.FK_Storage_Locations_Condition">
+      <ssdl:End Role="Principal" EntitySet="Storage_Conditions"/>
+      <ssdl:End Role="Dependent" EntitySet="Storage_Locations"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Product_Prices_Product" Association="SupermarketModel.Store.FK_Product_Prices_Product">
+      <ssdl:End Role="Principal" EntitySet="Products"/>
+      <ssdl:End Role="Dependent" EntitySet="Product_Prices"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Product_Prices_Tax" Association="SupermarketModel.Store.FK_Product_Prices_Tax">
+      <ssdl:End Role="Principal" EntitySet="Tax_Rates"/>
+      <ssdl:End Role="Dependent" EntitySet="Product_Prices"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Product_Prices_Employee" Association="SupermarketModel.Store.FK_Product_Prices_Employee">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Product_Prices"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Supplier_Products_Supplier" Association="SupermarketModel.Store.FK_Supplier_Products_Supplier">
+      <ssdl:End Role="Principal" EntitySet="Suppliers"/>
+      <ssdl:End Role="Dependent" EntitySet="Supplier_Products"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Supplier_Products_Product" Association="SupermarketModel.Store.FK_Supplier_Products_Product">
+      <ssdl:End Role="Principal" EntitySet="Products"/>
+      <ssdl:End Role="Dependent" EntitySet="Supplier_Products"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Product_MinStock_Product" Association="SupermarketModel.Store.FK_Product_MinStock_Product">
+      <ssdl:End Role="Principal" EntitySet="Products"/>
+      <ssdl:End Role="Dependent" EntitySet="Product_Location_Min_Stock"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Product_MinStock_Location" Association="SupermarketModel.Store.FK_Product_MinStock_Location">
+      <ssdl:End Role="Principal" EntitySet="Storage_Locations"/>
+      <ssdl:End Role="Dependent" EntitySet="Product_Location_Min_Stock"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Cash_Registers_Location" Association="SupermarketModel.Store.FK_Cash_Registers_Location">
+      <ssdl:End Role="Principal" EntitySet="Storage_Locations"/>
+      <ssdl:End Role="Dependent" EntitySet="Cash_Registers"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Cash_Shifts_Register" Association="SupermarketModel.Store.FK_Cash_Shifts_Register">
+      <ssdl:End Role="Principal" EntitySet="Cash_Registers"/>
+      <ssdl:End Role="Dependent" EntitySet="Cash_Shifts"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Cash_Shifts_Cashier" Association="SupermarketModel.Store.FK_Cash_Shifts_Cashier">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Cash_Shifts"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Purchase_Orders_Supplier" Association="SupermarketModel.Store.FK_Purchase_Orders_Supplier">
+      <ssdl:End Role="Principal" EntitySet="Suppliers"/>
+      <ssdl:End Role="Dependent" EntitySet="Purchase_Orders"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Purchase_Orders_CreatedBy" Association="SupermarketModel.Store.FK_Purchase_Orders_CreatedBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Purchase_Orders"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Purchase_Orders_ApprovedBy" Association="SupermarketModel.Store.FK_Purchase_Orders_ApprovedBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Purchase_Orders"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Purchase_Order_Items_Order" Association="SupermarketModel.Store.FK_Purchase_Order_Items_Order">
+      <ssdl:End Role="Principal" EntitySet="Purchase_Orders"/>
+      <ssdl:End Role="Dependent" EntitySet="Purchase_Order_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Purchase_Order_Items_Product" Association="SupermarketModel.Store.FK_Purchase_Order_Items_Product">
+      <ssdl:End Role="Principal" EntitySet="Products"/>
+      <ssdl:End Role="Dependent" EntitySet="Purchase_Order_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Product_Batches_Product" Association="SupermarketModel.Store.FK_Product_Batches_Product">
+      <ssdl:End Role="Principal" EntitySet="Products"/>
+      <ssdl:End Role="Dependent" EntitySet="Product_Batches"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Goods_Receipts_Order" Association="SupermarketModel.Store.FK_Goods_Receipts_Order">
+      <ssdl:End Role="Principal" EntitySet="Purchase_Orders"/>
+      <ssdl:End Role="Dependent" EntitySet="Goods_Receipts"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Goods_Receipts_CreatedBy" Association="SupermarketModel.Store.FK_Goods_Receipts_CreatedBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Goods_Receipts"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Goods_Receipts_AcceptedBy" Association="SupermarketModel.Store.FK_Goods_Receipts_AcceptedBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Goods_Receipts"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Goods_Receipt_Items_Receipt" Association="SupermarketModel.Store.FK_Goods_Receipt_Items_Receipt">
+      <ssdl:End Role="Principal" EntitySet="Goods_Receipts"/>
+      <ssdl:End Role="Dependent" EntitySet="Goods_Receipt_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Goods_Receipt_Items_POItem" Association="SupermarketModel.Store.FK_Goods_Receipt_Items_POItem">
+      <ssdl:End Role="Principal" EntitySet="Purchase_Order_Items"/>
+      <ssdl:End Role="Dependent" EntitySet="Goods_Receipt_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Goods_Receipt_Items_Batch" Association="SupermarketModel.Store.FK_Goods_Receipt_Items_Batch">
+      <ssdl:End Role="Principal" EntitySet="Product_Batches"/>
+      <ssdl:End Role="Dependent" EntitySet="Goods_Receipt_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Goods_Receipt_Items_Location" Association="SupermarketModel.Store.FK_Goods_Receipt_Items_Location">
+      <ssdl:End Role="Principal" EntitySet="Storage_Locations"/>
+      <ssdl:End Role="Dependent" EntitySet="Goods_Receipt_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Goods_Receipt_Items_Tax" Association="SupermarketModel.Store.FK_Goods_Receipt_Items_Tax">
+      <ssdl:End Role="Principal" EntitySet="Tax_Rates"/>
+      <ssdl:End Role="Dependent" EntitySet="Goods_Receipt_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Sales_CashShift" Association="SupermarketModel.Store.FK_Sales_CashShift">
+      <ssdl:End Role="Principal" EntitySet="Cash_Shifts"/>
+      <ssdl:End Role="Dependent" EntitySet="Sales"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Sales_Client" Association="SupermarketModel.Store.FK_Sales_Client">
+      <ssdl:End Role="Principal" EntitySet="Clients"/>
+      <ssdl:End Role="Dependent" EntitySet="Sales"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Sales_Items_Sale" Association="SupermarketModel.Store.FK_Sales_Items_Sale">
+      <ssdl:End Role="Principal" EntitySet="Sales"/>
+      <ssdl:End Role="Dependent" EntitySet="Sales_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Sales_Items_ReceiptItem" Association="SupermarketModel.Store.FK_Sales_Items_ReceiptItem">
+      <ssdl:End Role="Principal" EntitySet="Goods_Receipt_Items"/>
+      <ssdl:End Role="Dependent" EntitySet="Sales_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Sales_Items_Location" Association="SupermarketModel.Store.FK_Sales_Items_Location">
+      <ssdl:End Role="Principal" EntitySet="Storage_Locations"/>
+      <ssdl:End Role="Dependent" EntitySet="Sales_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Sales_Items_Price" Association="SupermarketModel.Store.FK_Sales_Items_Price">
+      <ssdl:End Role="Principal" EntitySet="Product_Prices"/>
+      <ssdl:End Role="Dependent" EntitySet="Sales_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Sale_Payments_Sale" Association="SupermarketModel.Store.FK_Sale_Payments_Sale">
+      <ssdl:End Role="Principal" EntitySet="Sales"/>
+      <ssdl:End Role="Dependent" EntitySet="Sale_Payments"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Sale_Payments_Type" Association="SupermarketModel.Store.FK_Sale_Payments_Type">
+      <ssdl:End Role="Principal" EntitySet="Payment_Types"/>
+      <ssdl:End Role="Dependent" EntitySet="Sale_Payments"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Inventory_Transfers_Transit" Association="SupermarketModel.Store.FK_Inventory_Transfers_Transit">
+      <ssdl:End Role="Principal" EntitySet="Storage_Locations"/>
+      <ssdl:End Role="Dependent" EntitySet="Inventory_Transfers"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Inventory_Transfers_CreatedBy" Association="SupermarketModel.Store.FK_Inventory_Transfers_CreatedBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Inventory_Transfers"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Inventory_Transfers_SentBy" Association="SupermarketModel.Store.FK_Inventory_Transfers_SentBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Inventory_Transfers"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Inventory_Transfers_AcceptedBy" Association="SupermarketModel.Store.FK_Inventory_Transfers_AcceptedBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Inventory_Transfers"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Transfer_Items_Transfer" Association="SupermarketModel.Store.FK_Transfer_Items_Transfer">
+      <ssdl:End Role="Principal" EntitySet="Inventory_Transfers"/>
+      <ssdl:End Role="Dependent" EntitySet="Inventory_Transfer_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Transfer_Items_ReceiptItem" Association="SupermarketModel.Store.FK_Transfer_Items_ReceiptItem">
+      <ssdl:End Role="Principal" EntitySet="Goods_Receipt_Items"/>
+      <ssdl:End Role="Dependent" EntitySet="Inventory_Transfer_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Transfer_Items_FromLocation" Association="SupermarketModel.Store.FK_Transfer_Items_FromLocation">
+      <ssdl:End Role="Principal" EntitySet="Storage_Locations"/>
+      <ssdl:End Role="Dependent" EntitySet="Inventory_Transfer_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Transfer_Items_ToLocation" Association="SupermarketModel.Store.FK_Transfer_Items_ToLocation">
+      <ssdl:End Role="Principal" EntitySet="Storage_Locations"/>
+      <ssdl:End Role="Dependent" EntitySet="Inventory_Transfer_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Inventory_Writeoffs_Reason" Association="SupermarketModel.Store.FK_Inventory_Writeoffs_Reason">
+      <ssdl:End Role="Principal" EntitySet="Writeoff_Reasons"/>
+      <ssdl:End Role="Dependent" EntitySet="Inventory_Writeoffs"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Inventory_Writeoffs_CreatedBy" Association="SupermarketModel.Store.FK_Inventory_Writeoffs_CreatedBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Inventory_Writeoffs"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Inventory_Writeoffs_ApprovedBy" Association="SupermarketModel.Store.FK_Inventory_Writeoffs_ApprovedBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Inventory_Writeoffs"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Writeoff_Items_Writeoff" Association="SupermarketModel.Store.FK_Writeoff_Items_Writeoff">
+      <ssdl:End Role="Principal" EntitySet="Inventory_Writeoffs"/>
+      <ssdl:End Role="Dependent" EntitySet="Inventory_Writeoff_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Writeoff_Items_ReceiptItem" Association="SupermarketModel.Store.FK_Writeoff_Items_ReceiptItem">
+      <ssdl:End Role="Principal" EntitySet="Goods_Receipt_Items"/>
+      <ssdl:End Role="Dependent" EntitySet="Inventory_Writeoff_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Writeoff_Items_Location" Association="SupermarketModel.Store.FK_Writeoff_Items_Location">
+      <ssdl:End Role="Principal" EntitySet="Storage_Locations"/>
+      <ssdl:End Role="Dependent" EntitySet="Inventory_Writeoff_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Stocktakes_Location" Association="SupermarketModel.Store.FK_Stocktakes_Location">
+      <ssdl:End Role="Principal" EntitySet="Storage_Locations"/>
+      <ssdl:End Role="Dependent" EntitySet="Stocktakes"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Stocktakes_CreatedBy" Association="SupermarketModel.Store.FK_Stocktakes_CreatedBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Stocktakes"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Stocktakes_CountedBy" Association="SupermarketModel.Store.FK_Stocktakes_CountedBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Stocktakes"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Stocktakes_ApprovedBy" Association="SupermarketModel.Store.FK_Stocktakes_ApprovedBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Stocktakes"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Stocktake_Items_Stocktake" Association="SupermarketModel.Store.FK_Stocktake_Items_Stocktake">
+      <ssdl:End Role="Principal" EntitySet="Stocktakes"/>
+      <ssdl:End Role="Dependent" EntitySet="Stocktake_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Stocktake_Items_ReceiptItem" Association="SupermarketModel.Store.FK_Stocktake_Items_ReceiptItem">
+      <ssdl:End Role="Principal" EntitySet="Goods_Receipt_Items"/>
+      <ssdl:End Role="Dependent" EntitySet="Stocktake_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Sales_Returns_Sale" Association="SupermarketModel.Store.FK_Sales_Returns_Sale">
+      <ssdl:End Role="Principal" EntitySet="Sales"/>
+      <ssdl:End Role="Dependent" EntitySet="Sales_Returns"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Sales_Returns_Reason" Association="SupermarketModel.Store.FK_Sales_Returns_Reason">
+      <ssdl:End Role="Principal" EntitySet="Return_Reasons"/>
+      <ssdl:End Role="Dependent" EntitySet="Sales_Returns"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Sales_Returns_ReceivedBy" Association="SupermarketModel.Store.FK_Sales_Returns_ReceivedBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Sales_Returns"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Sales_Returns_ApprovedBy" Association="SupermarketModel.Store.FK_Sales_Returns_ApprovedBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Sales_Returns"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Sales_Return_Items_Return" Association="SupermarketModel.Store.FK_Sales_Return_Items_Return">
+      <ssdl:End Role="Principal" EntitySet="Sales_Returns"/>
+      <ssdl:End Role="Dependent" EntitySet="Sales_Return_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Sales_Return_Items_SaleItem" Association="SupermarketModel.Store.FK_Sales_Return_Items_SaleItem">
+      <ssdl:End Role="Principal" EntitySet="Sales_Items"/>
+      <ssdl:End Role="Dependent" EntitySet="Sales_Return_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Sales_Return_Items_Location" Association="SupermarketModel.Store.FK_Sales_Return_Items_Location">
+      <ssdl:End Role="Principal" EntitySet="Storage_Locations"/>
+      <ssdl:End Role="Dependent" EntitySet="Sales_Return_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Supplier_Returns_Receipt" Association="SupermarketModel.Store.FK_Supplier_Returns_Receipt">
+      <ssdl:End Role="Principal" EntitySet="Goods_Receipts"/>
+      <ssdl:End Role="Dependent" EntitySet="Supplier_Returns"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Supplier_Returns_Reason" Association="SupermarketModel.Store.FK_Supplier_Returns_Reason">
+      <ssdl:End Role="Principal" EntitySet="Return_Reasons"/>
+      <ssdl:End Role="Dependent" EntitySet="Supplier_Returns"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Supplier_Returns_CreatedBy" Association="SupermarketModel.Store.FK_Supplier_Returns_CreatedBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Supplier_Returns"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Supplier_Returns_ApprovedBy" Association="SupermarketModel.Store.FK_Supplier_Returns_ApprovedBy">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Supplier_Returns"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Supplier_Return_Items_Return" Association="SupermarketModel.Store.FK_Supplier_Return_Items_Return">
+      <ssdl:End Role="Principal" EntitySet="Supplier_Returns"/>
+      <ssdl:End Role="Dependent" EntitySet="Supplier_Return_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Supplier_Return_Items_ReceiptItem" Association="SupermarketModel.Store.FK_Supplier_Return_Items_ReceiptItem">
+      <ssdl:End Role="Principal" EntitySet="Goods_Receipt_Items"/>
+      <ssdl:End Role="Dependent" EntitySet="Supplier_Return_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_Supplier_Return_Items_Location" Association="SupermarketModel.Store.FK_Supplier_Return_Items_Location">
+      <ssdl:End Role="Principal" EntitySet="Storage_Locations"/>
+      <ssdl:End Role="Dependent" EntitySet="Supplier_Return_Items"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_StockMovements_Lot" Association="SupermarketModel.Store.FK_StockMovements_Lot">
+      <ssdl:End Role="Principal" EntitySet="Goods_Receipt_Items"/>
+      <ssdl:End Role="Dependent" EntitySet="Stock_Movements"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_StockMovements_Location" Association="SupermarketModel.Store.FK_StockMovements_Location">
+      <ssdl:End Role="Principal" EntitySet="Storage_Locations"/>
+      <ssdl:End Role="Dependent" EntitySet="Stock_Movements"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_StockMovements_ReceiptSource" Association="SupermarketModel.Store.FK_StockMovements_ReceiptSource">
+      <ssdl:End Role="Principal" EntitySet="Goods_Receipt_Items"/>
+      <ssdl:End Role="Dependent" EntitySet="Stock_Movements"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_StockMovements_SaleSource" Association="SupermarketModel.Store.FK_StockMovements_SaleSource">
+      <ssdl:End Role="Principal" EntitySet="Sales_Items"/>
+      <ssdl:End Role="Dependent" EntitySet="Stock_Movements"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_StockMovements_TransferSource" Association="SupermarketModel.Store.FK_StockMovements_TransferSource">
+      <ssdl:End Role="Principal" EntitySet="Inventory_Transfer_Items"/>
+      <ssdl:End Role="Dependent" EntitySet="Stock_Movements"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_StockMovements_WriteoffSource" Association="SupermarketModel.Store.FK_StockMovements_WriteoffSource">
+      <ssdl:End Role="Principal" EntitySet="Inventory_Writeoff_Items"/>
+      <ssdl:End Role="Dependent" EntitySet="Stock_Movements"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_StockMovements_StocktakeSource" Association="SupermarketModel.Store.FK_StockMovements_StocktakeSource">
+      <ssdl:End Role="Principal" EntitySet="Stocktake_Items"/>
+      <ssdl:End Role="Dependent" EntitySet="Stock_Movements"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_StockMovements_SalesReturnSource" Association="SupermarketModel.Store.FK_StockMovements_SalesReturnSource">
+      <ssdl:End Role="Principal" EntitySet="Sales_Return_Items"/>
+      <ssdl:End Role="Dependent" EntitySet="Stock_Movements"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_StockMovements_SupplierReturnSource" Association="SupermarketModel.Store.FK_StockMovements_SupplierReturnSource">
+      <ssdl:End Role="Principal" EntitySet="Supplier_Return_Items"/>
+      <ssdl:End Role="Dependent" EntitySet="Stock_Movements"/>
+    </ssdl:AssociationSet>
+    <ssdl:AssociationSet Name="FK_StockMovements_Employee" Association="SupermarketModel.Store.FK_StockMovements_Employee">
+      <ssdl:End Role="Principal" EntitySet="Employees"/>
+      <ssdl:End Role="Dependent" EntitySet="Stock_Movements"/>
+    </ssdl:AssociationSet>
+  </ssdl:EntityContainer>
+  <ssdl:EntityType Name="Product_Categories">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_product_category"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_product_category" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="category_name" Type="nvarchar" Nullable="false" MaxLength="100"/>
+    <ssdl:Property Name="parent_category_id" Type="int" Nullable="true"/>
+    <ssdl:Property Name="is_active" Type="bit" Nullable="false"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Units">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_unit"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_unit" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="unit_name" Type="nvarchar" Nullable="false" MaxLength="50"/>
+    <ssdl:Property Name="unit_symbol" Type="nvarchar" Nullable="false" MaxLength="10"/>
+    <ssdl:Property Name="allows_fractional" Type="bit" Nullable="false"/>
+    <ssdl:Property Name="decimal_places" Type="tinyint" Nullable="false"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Storage_Conditions">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_storage_condition"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_storage_condition" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="condition_name" Type="nvarchar" Nullable="false" MaxLength="100"/>
+    <ssdl:Property Name="min_temperature_c" Type="decimal" Nullable="true" Precision="5" Scale="2"/>
+    <ssdl:Property Name="max_temperature_c" Type="decimal" Nullable="true" Precision="5" Scale="2"/>
+    <ssdl:Property Name="description" Type="nvarchar" Nullable="true" MaxLength="300"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Tax_Rates">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_tax_rate"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_tax_rate" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="tax_name" Type="nvarchar" Nullable="false" MaxLength="50"/>
+    <ssdl:Property Name="rate_percent" Type="decimal" Nullable="false" Precision="5" Scale="2"/>
+    <ssdl:Property Name="valid_from" Type="date" Nullable="false"/>
+    <ssdl:Property Name="valid_to" Type="date" Nullable="true"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Payment_Types">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_payment_type"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_payment_type" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="type_name" Type="nvarchar" Nullable="false" MaxLength="50"/>
+    <ssdl:Property Name="is_active" Type="bit" Nullable="false"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Transport_Types">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_transport_type"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_transport_type" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="transport_name" Type="nvarchar" Nullable="false" MaxLength="80"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Payment_Terms">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_payment_term"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_payment_term" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="term_name" Type="nvarchar" Nullable="false" MaxLength="100"/>
+    <ssdl:Property Name="days_to_pay" Type="smallint" Nullable="false"/>
+    <ssdl:Property Name="prepayment_percent" Type="decimal" Nullable="false" Precision="5" Scale="2"/>
+    <ssdl:Property Name="description" Type="nvarchar" Nullable="true" MaxLength="300"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Positions">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_position"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_position" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="position_name" Type="nvarchar" Nullable="false" MaxLength="100"/>
+    <ssdl:Property Name="description" Type="nvarchar" Nullable="true" MaxLength="300"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Location_Types">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_location_type"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_location_type" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="type_code" Type="varchar" Nullable="false" MaxLength="30"/>
+    <ssdl:Property Name="type_name" Type="nvarchar" Nullable="false" MaxLength="100"/>
+    <ssdl:Property Name="can_store_stock" Type="bit" Nullable="false"/>
+    <ssdl:Property Name="can_sell_from" Type="bit" Nullable="false"/>
+    <ssdl:Property Name="is_quarantine" Type="bit" Nullable="false"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Writeoff_Reasons">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_writeoff_reason"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_writeoff_reason" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="reason_name" Type="nvarchar" Nullable="false" MaxLength="100"/>
+    <ssdl:Property Name="is_expiry_reason" Type="bit" Nullable="false"/>
+    <ssdl:Property Name="requires_approval" Type="bit" Nullable="false"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Return_Reasons">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_return_reason"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_return_reason" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="reason_name" Type="nvarchar" Nullable="false" MaxLength="100"/>
+    <ssdl:Property Name="return_scope" Type="varchar" Nullable="false" MaxLength="10"/>
+    <ssdl:Property Name="is_restockable" Type="bit" Nullable="false"/>
+    <ssdl:Property Name="description" Type="nvarchar" Nullable="true" MaxLength="300"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Products">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_product"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_product" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="sku" Type="nvarchar" Nullable="false" MaxLength="50"/>
+    <ssdl:Property Name="barcode" Type="nvarchar" Nullable="true" MaxLength="30"/>
+    <ssdl:Property Name="product_name" Type="nvarchar" Nullable="false" MaxLength="150"/>
+    <ssdl:Property Name="id_product_category" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_unit" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_storage_condition" Type="int" Nullable="true"/>
+    <ssdl:Property Name="default_shelf_life_days" Type="int" Nullable="true"/>
+    <ssdl:Property Name="requires_expiry_tracking" Type="bit" Nullable="false"/>
+    <ssdl:Property Name="is_weighted" Type="bit" Nullable="false"/>
+    <ssdl:Property Name="is_active" Type="bit" Nullable="false"/>
+    <ssdl:Property Name="description" Type="nvarchar" Nullable="true" MaxLength="500"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Suppliers">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_supplier"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_supplier" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="supplier_name" Type="nvarchar" Nullable="false" MaxLength="150"/>
+    <ssdl:Property Name="tax_number" Type="nvarchar" Nullable="true" MaxLength="20"/>
+    <ssdl:Property Name="address" Type="nvarchar" Nullable="false" MaxLength="250"/>
+    <ssdl:Property Name="phone" Type="nvarchar" Nullable="true" MaxLength="30"/>
+    <ssdl:Property Name="email" Type="nvarchar" Nullable="true" MaxLength="150"/>
+    <ssdl:Property Name="id_transport_type" Type="int" Nullable="true"/>
+    <ssdl:Property Name="id_payment_term" Type="int" Nullable="true"/>
+    <ssdl:Property Name="is_active" Type="bit" Nullable="false"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Employees">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_employee"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_employee" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="personnel_number" Type="nvarchar" Nullable="false" MaxLength="30"/>
+    <ssdl:Property Name="last_name" Type="nvarchar" Nullable="false" MaxLength="80"/>
+    <ssdl:Property Name="first_name" Type="nvarchar" Nullable="false" MaxLength="80"/>
+    <ssdl:Property Name="patronymic" Type="nvarchar" Nullable="true" MaxLength="80"/>
+    <ssdl:Property Name="id_position" Type="int" Nullable="false"/>
+    <ssdl:Property Name="phone" Type="nvarchar" Nullable="true" MaxLength="30"/>
+    <ssdl:Property Name="email" Type="nvarchar" Nullable="true" MaxLength="150"/>
+    <ssdl:Property Name="hired_at" Type="date" Nullable="false"/>
+    <ssdl:Property Name="dismissed_at" Type="date" Nullable="true"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Storage_Locations">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_storage_location"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_storage_location" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="location_code" Type="nvarchar" Nullable="false" MaxLength="30"/>
+    <ssdl:Property Name="location_name" Type="nvarchar" Nullable="false" MaxLength="120"/>
+    <ssdl:Property Name="id_location_type" Type="int" Nullable="false"/>
+    <ssdl:Property Name="parent_location_id" Type="int" Nullable="true"/>
+    <ssdl:Property Name="id_storage_condition" Type="int" Nullable="true"/>
+    <ssdl:Property Name="is_active" Type="bit" Nullable="false"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Clients">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_client"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_client" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="client_name" Type="nvarchar" Nullable="false" MaxLength="150"/>
+    <ssdl:Property Name="phone" Type="nvarchar" Nullable="true" MaxLength="30"/>
+    <ssdl:Property Name="email" Type="nvarchar" Nullable="true" MaxLength="150"/>
+    <ssdl:Property Name="address" Type="nvarchar" Nullable="true" MaxLength="250"/>
+    <ssdl:Property Name="registered_at" Type="datetime2" Nullable="false" Precision="0"/>
+    <ssdl:Property Name="is_active" Type="bit" Nullable="false"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Product_Prices">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_product_price"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_product_price" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="id_product" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_tax_rate" Type="int" Nullable="false"/>
+    <ssdl:Property Name="unit_sale_price" Type="decimal" Nullable="false" Precision="18" Scale="4"/>
+    <ssdl:Property Name="valid_from" Type="datetime2" Nullable="false" Precision="0"/>
+    <ssdl:Property Name="valid_to" Type="datetime2" Nullable="true" Precision="0"/>
+    <ssdl:Property Name="changed_by_employee_id" Type="int" Nullable="false"/>
+    <ssdl:Property Name="comment" Type="nvarchar" Nullable="true" MaxLength="300"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Supplier_Products">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_supplier_product"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_supplier_product" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="id_supplier" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_product" Type="int" Nullable="false"/>
+    <ssdl:Property Name="supplier_article" Type="nvarchar" Nullable="true" MaxLength="50"/>
+    <ssdl:Property Name="minimum_order_quantity" Type="decimal" Nullable="false" Precision="18" Scale="3"/>
+    <ssdl:Property Name="delivery_days" Type="smallint" Nullable="true"/>
+    <ssdl:Property Name="is_preferred" Type="bit" Nullable="false"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Product_Location_Min_Stock">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_product_location_min_stock"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_product_location_min_stock" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="id_product" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_storage_location" Type="int" Nullable="false"/>
+    <ssdl:Property Name="minimum_quantity" Type="decimal" Nullable="false" Precision="18" Scale="3"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Cash_Registers">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_cash_register"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_cash_register" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="register_code" Type="nvarchar" Nullable="false" MaxLength="30"/>
+    <ssdl:Property Name="id_storage_location" Type="int" Nullable="false"/>
+    <ssdl:Property Name="serial_number" Type="nvarchar" Nullable="true" MaxLength="80"/>
+    <ssdl:Property Name="is_active" Type="bit" Nullable="false"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Cash_Shifts">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_cash_shift"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_cash_shift" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="id_cash_register" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_cashier_employee" Type="int" Nullable="false"/>
+    <ssdl:Property Name="opened_at" Type="datetime2" Nullable="false" Precision="0"/>
+    <ssdl:Property Name="closed_at" Type="datetime2" Nullable="true" Precision="0"/>
+    <ssdl:Property Name="opening_cash" Type="decimal" Nullable="false" Precision="18" Scale="2"/>
+    <ssdl:Property Name="closing_cash" Type="decimal" Nullable="true" Precision="18" Scale="2"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Purchase_Orders">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_purchase_order"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_purchase_order" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="order_number" Type="nvarchar" Nullable="false" MaxLength="40"/>
+    <ssdl:Property Name="id_supplier" Type="int" Nullable="false"/>
+    <ssdl:Property Name="ordered_at" Type="datetime2" Nullable="false" Precision="0"/>
+    <ssdl:Property Name="expected_delivery_at" Type="datetime2" Nullable="true" Precision="0"/>
+    <ssdl:Property Name="status" Type="nvarchar" Nullable="false" MaxLength="20"/>
+    <ssdl:Property Name="created_by_employee_id" Type="int" Nullable="false"/>
+    <ssdl:Property Name="approved_by_employee_id" Type="int" Nullable="true"/>
+    <ssdl:Property Name="notes" Type="nvarchar" Nullable="true" MaxLength="500"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Purchase_Order_Items">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_purchase_order_item"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_purchase_order_item" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="id_purchase_order" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_product" Type="int" Nullable="false"/>
+    <ssdl:Property Name="line_number" Type="int" Nullable="false"/>
+    <ssdl:Property Name="quantity_ordered" Type="decimal" Nullable="false" Precision="18" Scale="3"/>
+    <ssdl:Property Name="agreed_purchase_price" Type="decimal" Nullable="false" Precision="18" Scale="4"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Product_Batches">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_product_batch"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_product_batch" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="id_product" Type="int" Nullable="false"/>
+    <ssdl:Property Name="batch_code" Type="nvarchar" Nullable="false" MaxLength="60"/>
+    <ssdl:Property Name="manufacturer_batch_number" Type="nvarchar" Nullable="true" MaxLength="60"/>
+    <ssdl:Property Name="manufacture_date" Type="date" Nullable="true"/>
+    <ssdl:Property Name="expiry_date" Type="date" Nullable="true"/>
+    <ssdl:Property Name="created_at" Type="datetime2" Nullable="false" Precision="0"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Goods_Receipts">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_goods_receipt"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_goods_receipt" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="receipt_number" Type="nvarchar" Nullable="false" MaxLength="40"/>
+    <ssdl:Property Name="id_purchase_order" Type="int" Nullable="false"/>
+    <ssdl:Property Name="supplier_document_number" Type="nvarchar" Nullable="true" MaxLength="80"/>
+    <ssdl:Property Name="received_at" Type="datetime2" Nullable="false" Precision="0"/>
+    <ssdl:Property Name="status" Type="nvarchar" Nullable="false" MaxLength="20"/>
+    <ssdl:Property Name="created_by_employee_id" Type="int" Nullable="false"/>
+    <ssdl:Property Name="accepted_by_employee_id" Type="int" Nullable="true"/>
+    <ssdl:Property Name="notes" Type="nvarchar" Nullable="true" MaxLength="500"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Goods_Receipt_Items">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_goods_receipt_item"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_goods_receipt_item" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="id_goods_receipt" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_purchase_order_item" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_product_batch" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_storage_location" Type="int" Nullable="false"/>
+    <ssdl:Property Name="line_number" Type="int" Nullable="false"/>
+    <ssdl:Property Name="quantity_received" Type="decimal" Nullable="false" Precision="18" Scale="3"/>
+    <ssdl:Property Name="purchase_unit_price" Type="decimal" Nullable="false" Precision="18" Scale="4"/>
+    <ssdl:Property Name="id_tax_rate" Type="int" Nullable="false"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Sales">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_sale"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_sale" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="sale_number" Type="nvarchar" Nullable="false" MaxLength="40"/>
+    <ssdl:Property Name="sold_at" Type="datetime2" Nullable="false" Precision="0"/>
+    <ssdl:Property Name="id_cash_shift" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_client" Type="int" Nullable="true"/>
+    <ssdl:Property Name="status" Type="nvarchar" Nullable="false" MaxLength="20"/>
+    <ssdl:Property Name="notes" Type="nvarchar" Nullable="true" MaxLength="300"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Sales_Items">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_sale_item"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_sale_item" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="id_sale" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_goods_receipt_item" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_storage_location" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_product_price" Type="int" Nullable="false"/>
+    <ssdl:Property Name="quantity" Type="decimal" Nullable="false" Precision="18" Scale="3"/>
+    <ssdl:Property Name="discount_percent" Type="decimal" Nullable="false" Precision="5" Scale="2"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Sale_Payments">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_sale_payment"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_sale_payment" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="id_sale" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_payment_type" Type="int" Nullable="false"/>
+    <ssdl:Property Name="amount" Type="decimal" Nullable="false" Precision="18" Scale="2"/>
+    <ssdl:Property Name="paid_at" Type="datetime2" Nullable="false" Precision="0"/>
+    <ssdl:Property Name="transaction_reference" Type="nvarchar" Nullable="true" MaxLength="100"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Inventory_Transfers">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_inventory_transfer"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_inventory_transfer" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="transfer_number" Type="nvarchar" Nullable="false" MaxLength="40"/>
+    <ssdl:Property Name="id_transit_location" Type="int" Nullable="false"/>
+    <ssdl:Property Name="transferred_at" Type="datetime2" Nullable="false" Precision="0"/>
+    <ssdl:Property Name="status" Type="nvarchar" Nullable="false" MaxLength="20"/>
+    <ssdl:Property Name="created_by_employee_id" Type="int" Nullable="false"/>
+    <ssdl:Property Name="sent_by_employee_id" Type="int" Nullable="true"/>
+    <ssdl:Property Name="accepted_by_employee_id" Type="int" Nullable="true"/>
+    <ssdl:Property Name="notes" Type="nvarchar" Nullable="true" MaxLength="500"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Inventory_Transfer_Items">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_transfer_item"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_transfer_item" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="id_inventory_transfer" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_goods_receipt_item" Type="int" Nullable="false"/>
+    <ssdl:Property Name="from_storage_location_id" Type="int" Nullable="false"/>
+    <ssdl:Property Name="to_storage_location_id" Type="int" Nullable="false"/>
+    <ssdl:Property Name="quantity" Type="decimal" Nullable="false" Precision="18" Scale="3"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Inventory_Writeoffs">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_writeoff"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_writeoff" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="writeoff_number" Type="nvarchar" Nullable="false" MaxLength="40"/>
+    <ssdl:Property Name="written_off_at" Type="datetime2" Nullable="false" Precision="0"/>
+    <ssdl:Property Name="id_writeoff_reason" Type="int" Nullable="false"/>
+    <ssdl:Property Name="status" Type="nvarchar" Nullable="false" MaxLength="20"/>
+    <ssdl:Property Name="is_automatic" Type="bit" Nullable="false"/>
+    <ssdl:Property Name="created_by_employee_id" Type="int" Nullable="true"/>
+    <ssdl:Property Name="approved_by_employee_id" Type="int" Nullable="true"/>
+    <ssdl:Property Name="notes" Type="nvarchar" Nullable="true" MaxLength="500"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Inventory_Writeoff_Items">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_writeoff_item"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_writeoff_item" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="id_writeoff" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_goods_receipt_item" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_storage_location" Type="int" Nullable="false"/>
+    <ssdl:Property Name="quantity" Type="decimal" Nullable="false" Precision="18" Scale="3"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Stocktakes">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_stocktake"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_stocktake" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="stocktake_number" Type="nvarchar" Nullable="false" MaxLength="40"/>
+    <ssdl:Property Name="id_storage_location" Type="int" Nullable="false"/>
+    <ssdl:Property Name="started_at" Type="datetime2" Nullable="true" Precision="0"/>
+    <ssdl:Property Name="completed_at" Type="datetime2" Nullable="true" Precision="0"/>
+    <ssdl:Property Name="status" Type="nvarchar" Nullable="false" MaxLength="20"/>
+    <ssdl:Property Name="created_by_employee_id" Type="int" Nullable="false"/>
+    <ssdl:Property Name="counted_by_employee_id" Type="int" Nullable="true"/>
+    <ssdl:Property Name="approved_by_employee_id" Type="int" Nullable="true"/>
+    <ssdl:Property Name="notes" Type="nvarchar" Nullable="true" MaxLength="500"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Stocktake_Items">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_stocktake_item"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_stocktake_item" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="id_stocktake" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_goods_receipt_item" Type="int" Nullable="false"/>
+    <ssdl:Property Name="system_quantity" Type="decimal" Nullable="false" Precision="18" Scale="3"/>
+    <ssdl:Property Name="counted_quantity" Type="decimal" Nullable="true" Precision="18" Scale="3"/>
+    <ssdl:Property Name="counted_at" Type="datetime2" Nullable="true" Precision="0"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Sales_Returns">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_sales_return"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_sales_return" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="return_number" Type="nvarchar" Nullable="false" MaxLength="40"/>
+    <ssdl:Property Name="id_sale" Type="int" Nullable="false"/>
+    <ssdl:Property Name="returned_at" Type="datetime2" Nullable="false" Precision="0"/>
+    <ssdl:Property Name="id_return_reason" Type="int" Nullable="false"/>
+    <ssdl:Property Name="status" Type="nvarchar" Nullable="false" MaxLength="20"/>
+    <ssdl:Property Name="received_by_employee_id" Type="int" Nullable="false"/>
+    <ssdl:Property Name="approved_by_employee_id" Type="int" Nullable="true"/>
+    <ssdl:Property Name="notes" Type="nvarchar" Nullable="true" MaxLength="300"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Sales_Return_Items">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_sales_return_item"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_sales_return_item" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="id_sales_return" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_sale_item" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_destination_storage_location" Type="int" Nullable="false"/>
+    <ssdl:Property Name="quantity" Type="decimal" Nullable="false" Precision="18" Scale="3"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Supplier_Returns">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_supplier_return"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_supplier_return" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="return_number" Type="nvarchar" Nullable="false" MaxLength="40"/>
+    <ssdl:Property Name="id_goods_receipt" Type="int" Nullable="false"/>
+    <ssdl:Property Name="returned_at" Type="datetime2" Nullable="false" Precision="0"/>
+    <ssdl:Property Name="id_return_reason" Type="int" Nullable="false"/>
+    <ssdl:Property Name="status" Type="nvarchar" Nullable="false" MaxLength="20"/>
+    <ssdl:Property Name="created_by_employee_id" Type="int" Nullable="false"/>
+    <ssdl:Property Name="approved_by_employee_id" Type="int" Nullable="true"/>
+    <ssdl:Property Name="notes" Type="nvarchar" Nullable="true" MaxLength="500"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Supplier_Return_Items">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_supplier_return_item"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_supplier_return_item" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="id_supplier_return" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_goods_receipt_item" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_storage_location" Type="int" Nullable="false"/>
+    <ssdl:Property Name="quantity" Type="decimal" Nullable="false" Precision="18" Scale="3"/>
+  </ssdl:EntityType>
+  <ssdl:EntityType Name="Stock_Movements">
+    <ssdl:Key>
+      <ssdl:PropertyRef Name="id_stock_movement"/>
+    </ssdl:Key>
+    <ssdl:Property Name="id_stock_movement" Type="bigint" Nullable="false" StoreGeneratedPattern="Identity"/>
+    <ssdl:Property Name="id_lot_receipt_item" Type="int" Nullable="false"/>
+    <ssdl:Property Name="id_storage_location" Type="int" Nullable="false"/>
+    <ssdl:Property Name="movement_type" Type="varchar" Nullable="false" MaxLength="30"/>
+    <ssdl:Property Name="quantity_delta" Type="decimal" Nullable="false" Precision="18" Scale="3"/>
+    <ssdl:Property Name="movement_at" Type="datetime2" Nullable="false" Precision="0"/>
+    <ssdl:Property Name="id_receipt_item_source" Type="int" Nullable="true"/>
+    <ssdl:Property Name="id_sales_item_source" Type="int" Nullable="true"/>
+    <ssdl:Property Name="id_transfer_item_source" Type="int" Nullable="true"/>
+    <ssdl:Property Name="id_writeoff_item_source" Type="int" Nullable="true"/>
+    <ssdl:Property Name="id_stocktake_item_source" Type="int" Nullable="true"/>
+    <ssdl:Property Name="id_sales_return_item_source" Type="int" Nullable="true"/>
+    <ssdl:Property Name="id_supplier_return_item_source" Type="int" Nullable="true"/>
+    <ssdl:Property Name="created_by_employee_id" Type="int" Nullable="true"/>
+    <ssdl:Property Name="notes" Type="nvarchar" Nullable="true" MaxLength="300"/>
+  </ssdl:EntityType>
+  <ssdl:Association Name="FK_Product_Categories_Parent">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Product_Categories" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Product_Categories" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_product_category"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="parent_category_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Products_Category">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Product_Categories" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Products" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_product_category"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_product_category"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Products_Unit">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Units" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Products" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_unit"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_unit"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Products_StorageCondition">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Storage_Conditions" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Products" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_storage_condition"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_storage_condition"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Suppliers_Transport">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Transport_Types" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Suppliers" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_transport_type"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_transport_type"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Suppliers_PaymentTerms">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Payment_Terms" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Suppliers" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_payment_term"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_payment_term"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Employees_Position">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Positions" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Employees" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_position"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_position"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Storage_Locations_Type">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Location_Types" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_location_type"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_location_type"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Storage_Locations_Parent">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="parent_location_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Storage_Locations_Condition">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Storage_Conditions" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_storage_condition"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_storage_condition"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Product_Prices_Product">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Products" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Product_Prices" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_product"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_product"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Product_Prices_Tax">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Tax_Rates" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Product_Prices" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_tax_rate"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_tax_rate"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Product_Prices_Employee">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Product_Prices" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="changed_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Supplier_Products_Supplier">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Suppliers" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Supplier_Products" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_supplier"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_supplier"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Supplier_Products_Product">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Products" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Supplier_Products" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_product"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_product"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Product_MinStock_Product">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Products" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Product_Location_Min_Stock" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_product"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_product"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Product_MinStock_Location">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Product_Location_Min_Stock" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Cash_Registers_Location">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Cash_Registers" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Cash_Shifts_Register">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Cash_Registers" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Cash_Shifts" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_cash_register"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_cash_register"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Cash_Shifts_Cashier">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Cash_Shifts" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_cashier_employee"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Purchase_Orders_Supplier">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Suppliers" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Purchase_Orders" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_supplier"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_supplier"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Purchase_Orders_CreatedBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Purchase_Orders" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="created_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Purchase_Orders_ApprovedBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Purchase_Orders" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="approved_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Purchase_Order_Items_Order">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Purchase_Orders" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Purchase_Order_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_purchase_order"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_purchase_order"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Purchase_Order_Items_Product">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Products" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Purchase_Order_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_product"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_product"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Product_Batches_Product">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Products" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Product_Batches" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_product"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_product"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Goods_Receipts_Order">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Purchase_Orders" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Goods_Receipts" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_purchase_order"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_purchase_order"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Goods_Receipts_CreatedBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Goods_Receipts" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="created_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Goods_Receipts_AcceptedBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Goods_Receipts" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="accepted_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Goods_Receipt_Items_Receipt">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Goods_Receipts" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Goods_Receipt_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_goods_receipt"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_goods_receipt"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Goods_Receipt_Items_POItem">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Purchase_Order_Items" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Goods_Receipt_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_purchase_order_item"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_purchase_order_item"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Goods_Receipt_Items_Batch">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Product_Batches" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Goods_Receipt_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_product_batch"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_product_batch"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Goods_Receipt_Items_Location">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Goods_Receipt_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Goods_Receipt_Items_Tax">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Tax_Rates" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Goods_Receipt_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_tax_rate"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_tax_rate"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Sales_CashShift">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Cash_Shifts" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Sales" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_cash_shift"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_cash_shift"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Sales_Client">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Clients" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Sales" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_client"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_client"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Sales_Items_Sale">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Sales" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Sales_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_sale"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_sale"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Sales_Items_ReceiptItem">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Goods_Receipt_Items" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Sales_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_goods_receipt_item"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_goods_receipt_item"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Sales_Items_Location">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Sales_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Sales_Items_Price">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Product_Prices" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Sales_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_product_price"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_product_price"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Sale_Payments_Sale">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Sales" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Sale_Payments" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_sale"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_sale"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Sale_Payments_Type">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Payment_Types" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Sale_Payments" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_payment_type"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_payment_type"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Inventory_Transfers_Transit">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Inventory_Transfers" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_transit_location"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Inventory_Transfers_CreatedBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Inventory_Transfers" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="created_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Inventory_Transfers_SentBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Inventory_Transfers" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="sent_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Inventory_Transfers_AcceptedBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Inventory_Transfers" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="accepted_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Transfer_Items_Transfer">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Inventory_Transfers" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Inventory_Transfer_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_inventory_transfer"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_inventory_transfer"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Transfer_Items_ReceiptItem">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Goods_Receipt_Items" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Inventory_Transfer_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_goods_receipt_item"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_goods_receipt_item"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Transfer_Items_FromLocation">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Inventory_Transfer_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="from_storage_location_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Transfer_Items_ToLocation">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Inventory_Transfer_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="to_storage_location_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Inventory_Writeoffs_Reason">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Writeoff_Reasons" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Inventory_Writeoffs" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_writeoff_reason"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_writeoff_reason"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Inventory_Writeoffs_CreatedBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Inventory_Writeoffs" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="created_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Inventory_Writeoffs_ApprovedBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Inventory_Writeoffs" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="approved_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Writeoff_Items_Writeoff">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Inventory_Writeoffs" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Inventory_Writeoff_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_writeoff"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_writeoff"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Writeoff_Items_ReceiptItem">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Goods_Receipt_Items" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Inventory_Writeoff_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_goods_receipt_item"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_goods_receipt_item"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Writeoff_Items_Location">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Inventory_Writeoff_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Stocktakes_Location">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stocktakes" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Stocktakes_CreatedBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stocktakes" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="created_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Stocktakes_CountedBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stocktakes" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="counted_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Stocktakes_ApprovedBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stocktakes" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="approved_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Stocktake_Items_Stocktake">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Stocktakes" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stocktake_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_stocktake"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_stocktake"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Stocktake_Items_ReceiptItem">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Goods_Receipt_Items" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stocktake_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_goods_receipt_item"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_goods_receipt_item"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Sales_Returns_Sale">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Sales" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Sales_Returns" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_sale"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_sale"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Sales_Returns_Reason">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Return_Reasons" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Sales_Returns" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_return_reason"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_return_reason"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Sales_Returns_ReceivedBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Sales_Returns" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="received_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Sales_Returns_ApprovedBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Sales_Returns" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="approved_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Sales_Return_Items_Return">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Sales_Returns" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Sales_Return_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_sales_return"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_sales_return"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Sales_Return_Items_SaleItem">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Sales_Items" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Sales_Return_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_sale_item"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_sale_item"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Sales_Return_Items_Location">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Sales_Return_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_destination_storage_location"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Supplier_Returns_Receipt">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Goods_Receipts" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Supplier_Returns" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_goods_receipt"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_goods_receipt"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Supplier_Returns_Reason">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Return_Reasons" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Supplier_Returns" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_return_reason"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_return_reason"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Supplier_Returns_CreatedBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Supplier_Returns" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="created_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Supplier_Returns_ApprovedBy">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Supplier_Returns" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="approved_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Supplier_Return_Items_Return">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Supplier_Returns" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Supplier_Return_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_supplier_return"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_supplier_return"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Supplier_Return_Items_ReceiptItem">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Goods_Receipt_Items" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Supplier_Return_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_goods_receipt_item"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_goods_receipt_item"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_Supplier_Return_Items_Location">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Supplier_Return_Items" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_StockMovements_Lot">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Goods_Receipt_Items" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stock_Movements" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_goods_receipt_item"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_lot_receipt_item"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_StockMovements_Location">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Storage_Locations" Multiplicity="1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stock_Movements" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_storage_location"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_StockMovements_ReceiptSource">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Goods_Receipt_Items" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stock_Movements" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_goods_receipt_item"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_receipt_item_source"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_StockMovements_SaleSource">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Sales_Items" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stock_Movements" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_sale_item"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_sales_item_source"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_StockMovements_TransferSource">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Inventory_Transfer_Items" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stock_Movements" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_transfer_item"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_transfer_item_source"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_StockMovements_WriteoffSource">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Inventory_Writeoff_Items" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stock_Movements" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_writeoff_item"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_writeoff_item_source"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_StockMovements_StocktakeSource">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Stocktake_Items" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stock_Movements" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_stocktake_item"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_stocktake_item_source"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_StockMovements_SalesReturnSource">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Sales_Return_Items" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stock_Movements" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_sales_return_item"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_sales_return_item_source"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_StockMovements_SupplierReturnSource">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Supplier_Return_Items" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stock_Movements" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_supplier_return_item"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="id_supplier_return_item_source"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+  <ssdl:Association Name="FK_StockMovements_Employee">
+    <ssdl:End Role="Principal" Type="SupermarketModel.Store.Employees" Multiplicity="0..1"/>
+    <ssdl:End Role="Dependent" Type="SupermarketModel.Store.Stock_Movements" Multiplicity="*"/>
+    <ssdl:ReferentialConstraint>
+      <ssdl:Principal Role="Principal">
+        <ssdl:PropertyRef Name="id_employee"/>
+      </ssdl:Principal>
+      <ssdl:Dependent Role="Dependent">
+        <ssdl:PropertyRef Name="created_by_employee_id"/>
+      </ssdl:Dependent>
+    </ssdl:ReferentialConstraint>
+  </ssdl:Association>
+</ssdl:Schema>
